@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf5e9">
+  <meta name="description" content="Te invitamos a celebrar el baby shower de Lia Isabel y Mateo Andrés.">
+  <title>Lia Isabel y Mateo Andrés · Baby shower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="portada" id="inicio">
+    <span class="estrella estrella-1" aria-hidden="true">✦</span>
+    <span class="estrella estrella-2" aria-hidden="true">✧</span>
+    <div class="portada-contenido">
+      <div class="portada-texto">
+        <p class="etiqueta">Una doble bienvenida</p>
+        <p class="tipo">Baby shower</p>
+        <h1><span>Lia Isabel</span><small>&amp;</small><span>Mateo Andrés</span></h1>
+        <p class="subtitulo">Dos bebés en camino.<br>Una tarde para celebrar juntos.</p>
+        <a class="boton principal" href="#invitacion">Abrir invitación <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="galeria-portada" id="escena">
+        <div class="profundidad">
+          <figure class="marco marco-izq">
+            <img src="todos 1.jpg" width="736" height="1308" alt="El elenco de Baby Looney Tunes con su logotipo">
+          </figure>
+          <figure class="marco marco-der">
+            <img src="todos 2.jpg">
+          </figure>
+          <figure class="marco marco-principal">
+            <img src="todos 3.png" width="1050" height="1500" alt="Tarjeta pastel de Baby Shower de Lia Isabel y Mateo Andrés">
+          </figure>
+        </div>
+        <button class="pausa" id="movimiento" type="button" hidden>Pausar movimiento</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="invitacion">
+    <section class="bloque bienvenida" aria-labelledby="saludo">
+      <div class="ilustracion parque">
+        <img src="todos 4.jpg" width="736" height="1308" alt="Los Baby Looney Tunes en un parque soleado" loading="lazy">
+      </div>
+      <div>
+        <p class="etiqueta">Con mucho cariño</p>
+        <h2 id="saludo">¡Qué alegría celebrar contigo!</h2>
+        <p>Esperamos con mucha ilusión la llegada de Lia Isabel y Mateo Andrés. Nos encantaría compartir esta tarde contigo y darles juntos la bienvenida.</p>
+      </div>
+    </section>
+
+    <section class="bloque datos" aria-labelledby="detalles">
+      <div class="fecha-destacada" aria-hidden="true">
+        <span id="dia">09</span>
+        <span id="mes" class="etiqueta">Enero · 2027</span>
+      </div>
+      <div class="datos-texto">
+        <p class="etiqueta">Cuándo y dónde</p>
+        <h2 id="detalles">La celebración</h2>
+        <p><time id="fecha" datetime="2027-01-09T16:00:00-06:00">Sábado 9 de enero de 2027 · 4:00 p. m.</time></p>
+        <p id="lugar">Compartiremos el lugar pronto.</p>
+        <div class="acciones">
+          <a id="mapa" class="boton" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar ↗</a>
+          <button id="calendario" class="boton" type="button" hidden>Guardar fecha</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque espera" id="cuenta" aria-labelledby="cuenta-titulo" hidden>
+      <p class="etiqueta">Cuenta regresiva</p>
+      <h2 id="cuenta-titulo">Ya falta poquito</h2>
+      <dl class="reloj">
+        <div><dt>Días</dt><dd id="dias">00</dd></div>
+        <div><dt>Horas</dt><dd id="horas">00</dd></div>
+        <div><dt>Minutos</dt><dd id="minutos">00</dd></div>
+        <div><dt>Segundos</dt><dd id="segundos">00</dd></div>
+      </dl>
+    </section>
+
+    <section class="bloque regalos" id="regalos" aria-labelledby="regalos-titulo" hidden>
+      <p class="etiqueta">Si quieres traer un detalle</p>
+      <h2 id="regalos-titulo">Listas de regalos</h2>
+      <div class="acciones">
+        <a id="lista-lia" class="boton" target="_blank" rel="noopener noreferrer" hidden>Lista de Lia ↗</a>
+        <a id="lista-mateo" class="boton" target="_blank" rel="noopener noreferrer" hidden>Lista de Mateo ↗</a>
+      </div>
+    </section>
+
+    <section class="bloque confirmar" aria-labelledby="confirmar-titulo">
+      <div class="ilustracion amigos">
+        <img src="todos 5.jpg" width="736" height="1308" alt="Los personajes de Baby Looney Tunes reunidos" loading="lazy">
+      </div>
+      <div class="confirmar-texto">
+        <p class="etiqueta">Confirma tu asistencia</p>
+        <h2 id="confirmar-titulo">¿Nos acompañas?</h2>
+        <p id="nota">Compartiremos cómo confirmar pronto.</p>
+        <form id="rsvp" hidden>
+          <label>Tu nombre y apellido
+            <input id="nombre" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>¿Podrás venir?
+            <select id="respuesta" required>
+              <option value="">Elige una opción</option>
+              <option value="si">Sí, ahí estaré</option>
+              <option value="no">Esta vez no podré ir</option>
+            </select>
+          </label>
+          <label id="grupo" hidden>¿Cuántas personas vienen, incluyéndote?
+            <input id="cantidad" type="number" inputmode="numeric" min="1" step="1" value="1" disabled>
+          </label>
+          <button class="boton principal" type="submit">Continuar en WhatsApp ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#inicio">Volver al inicio ↑</a>
+    <p>Con cariño, nuestras familias</p>
+    <p class="etiqueta">FR Creative Studio</p>
+  </footer>
+</body>
+</html>
