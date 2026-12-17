@@ -10,7 +10,7 @@ function prepararMusica() {
   const musica = porId("musica-invitacion");
   if (!musica) return;
 
-  musica.volume = 0.2;
+  musica.volume = 0.1;
 
   function iniciarMusica() {
     musica.play()
