@@ -1,20 +1,41 @@
 const evento = {
   inicio: "2027-01-09T16:00:00-06:00",
-  zona: "America/Chicago",
   lugar: "Wesmere Country Club",
-  titulo: "Baby shower de Lia Isabel y Mateo Andrés"
+  titulo: "Baby shower de Lia Isabel y Mateo Andres"
 };
 
 const porId = (id) => document.getElementById(id);
+
+function prepararMusica() {
+  const musica = porId("musica-invitacion");
+  if (!musica) return;
+
+  musica.volume = 0.2;
+
+  function iniciarMusica() {
+    musica.play()
+      .then(() => {
+        document.removeEventListener("click", iniciarMusica, true);
+      })
+      .catch((error) => {
+        if (error.name === "NotAllowedError") return;
+        console.warn("No se pudo reproducir loney.wav:", error);
+      });
+  }
+
+  document.addEventListener("click", iniciarMusica, true);
+  iniciarMusica();
+}
 
 function prepararPortada() {
   const portada = porId("inicio");
   const escena = porId("escena");
   const boton = porId("movimiento");
-  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let pausado = false;
 
   if (!portada || !escena) return;
+
+  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pausado = false;
 
   function centrar() {
     escena.style.setProperty("--x", "0");
@@ -42,15 +63,15 @@ function prepararPortada() {
     ajustarMovimiento();
   });
 
-  escena.addEventListener("pointermove", (eventoPuntero) => {
-    if (pausado || reducir.matches || eventoPuntero.pointerType === "touch") return;
+  escena.addEventListener("pointermove", (puntero) => {
+    if (pausado || reducir.matches || puntero.pointerType === "touch") return;
 
     const rect = escena.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
     const normalizar = (valor) => Math.max(-1, Math.min(1, valor * 2 - 1));
-    const x = normalizar((eventoPuntero.clientX - rect.left) / rect.width);
-    const y = normalizar((eventoPuntero.clientY - rect.top) / rect.height);
+    const x = normalizar((puntero.clientX - rect.left) / rect.width);
+    const y = normalizar((puntero.clientY - rect.top) / rect.height);
 
     escena.style.setProperty("--x", x.toFixed(3));
     escena.style.setProperty("--y", y.toFixed(3));
@@ -100,6 +121,7 @@ function prepararFecha() {
 
     calendario.addEventListener("click", () => {
       const fechaICS = (fecha) => fecha.toISOString().replace(/[-:]|\.\d{3}/g, "");
+
       const textoICS = (texto) => texto
         .replace(/\\/g, "\\\\")
         .replace(/\r\n|\r|\n/g, "\\n")
@@ -185,7 +207,7 @@ function prepararWhatsApp() {
       : "Esta vez no podré asistir.";
 
     const mensaje = [
-      "¡Hola! Respondo a la invitación al baby shower de Lia Isabel y Mateo Andres.",
+      `¡Hola! Respondo a la invitación al ${evento.titulo}.`,
       `Nombre: ${invitado}`,
       respuesta,
       "🩷💙"
@@ -197,6 +219,7 @@ function prepararWhatsApp() {
   });
 }
 
+prepararMusica();
 prepararWhatsApp();
 prepararPortada();
 prepararFecha();

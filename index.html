@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf5e9">
-  <meta name="description" content="Te invitamos a celebrar el baby shower de Lia Isabel y Mateo Andrés.">
+  <meta name="description" content="Te invitamos a celebrar el baby shower de Lia Isabel y Mateo Andres.">
 
   <title>Lia Isabel y Mateo Andres · Baby shower</title>
 
@@ -52,10 +52,9 @@
           </figure>
 
           <figure class="marco marco-principal">
-            <img src="todos 3.png" width="1050" height="1500" alt="Tarjeta del baby shower de Lia Isabel y Mateo Andrés">
+            <img src="todos 3.png" width="1050" height="1500" alt="Tarjeta del baby shower de Lia Isabel y Mateo Andres">
           </figure>
         </div>
-
       </div>
     </div>
   </header>
@@ -69,28 +68,9 @@
       <div>
         <p class="etiqueta">Con mucho cariño</p>
         <h2 id="saludo">¡Qué alegría celebrar contigo!</h2>
-        <p>Esperamos con mucha ilusión la llegada de Lia Isabel y Mateo Andrés. Nos encantaría compartir esta tarde contigo y darles juntos la bienvenida.</p>
+        <p>Esperamos con mucha ilusión la llegada de Lia Isabel y Mateo Andres. Nos encantaría compartir esta tarde contigo y darles juntos la bienvenida.</p>
       </div>
     </section>
-    
-    <audio id="musica-invitacion" src="loney.wav" autoplay loop preload="auto"></audio>
-
-<script>
-  const musicaInvitacion = document.getElementById("musica-invitacion");
-
-  function iniciarMusica() {
-    musicaInvitacion.play().then(() => {
-      document.removeEventListener("click", iniciarMusica);
-    }).catch(() => {
-      // El navegador puede bloquear el sonido hasta el primer toque.
-    });
-
-    musicaInvitacion.volume = 0.2;
-  }
-
-  document.addEventListener("click", iniciarMusica);
-  iniciarMusica();
-</script>
 
     <section class="bloque datos" aria-labelledby="detalles">
       <div class="fecha-destacada" aria-hidden="true">
@@ -108,26 +88,18 @@
           </time>
         </p>
 
-        <div class="ubicacion-evento">
-  <p><strong>
-  </strong></p>
-
-  <a
-    class="boton principal"
-    href="https://www.google.com/maps/place/Wesmere+Country+Club/@41.559645,-88.214873,17z/data=!3m1!4b1!4m6!3m5!1s0x880e8b1b2cec970f:0x64ee62dab5506165!8m2!3d41.559645!4d-88.214873!16s%2Fg%2F1tld0s3k?entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Cómo llegar <span aria-hidden="true">↗</span>
-  </a>
-</div>
-
-<p id="lugar" hidden></p>
+        <p><strong>Wesmere Country Club</strong></p>
 
         <div class="acciones">
-          <a id="mapa" class="boton" target="_blank" rel="noopener noreferrer" hidden>
-            Cómo llegar <span aria-hidden="true">↗</span>
+          <a
+            class="boton principal"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=41.559645%2C-88.214873"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cómo llegar con Google Maps <span aria-hidden="true">↗</span>
           </a>
+
           <button id="calendario" class="boton" type="button" hidden>
             Guardar fecha
           </button>
@@ -148,88 +120,69 @@
     </section>
 
     <section class="bloque regalos regalos-amazon" aria-labelledby="amazon-regalos-titulo">
-      <p class="etiqueta">Si te gustaria traer un detalle</p>
+      <p class="etiqueta">Si te gustaría traer un detalle</p>
       <h2 id="amazon-regalos-titulo">Listas de regalos</h2>
       <p>Preparamos una lista de Amazon para cada bebé. Gracias por celebrar con nosotros.</p>
 
       <div class="acciones">
-        <a class="boton"
-           href="https://www.amazon.com/baby-reg/juanpablo-flores-february-2027-bolingbrook/G40A63B7KGLL?ref_=cm_sw_r_apin_dp_0Q2SN64EM5KWRCYCB4X5&language=en-US"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a
+          class="boton"
+          href="https://www.amazon.com/baby-reg/juanpablo-flores-february-2027-bolingbrook/G40A63B7KGLL"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Lista de Lia Isabel <span aria-hidden="true">↗</span>
         </a>
 
-        <a class="boton"
-           href="https://www.amazon.com/baby-reg/mayali-rodrguez-abril-2027-bolingbrook/ERHYWMYWXBOI?ref_=cm_sw_r_apann_dp_A1XQRDXSZ16K1V81X8P2&language=en-US"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a
+          class="boton"
+          href="https://www.amazon.com/baby-reg/mayali-rodrguez-abril-2027-bolingbrook/ERHYWMYWXBOI"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Lista de Mateo Andres <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <!-- Conserva los identificadores de regalos que puede usar script.js. -->
-    <div hidden>
-      <section class="bloque regalos" id="regalos" aria-labelledby="regalos-titulo" hidden>
-        <p class="etiqueta">Si quieres traer un detalle</p>
-        <h2 id="regalos-titulo">Listas de regalos</h2>
-
-        <div class="acciones">
-          <a id="lista-lia" class="boton" target="_blank" rel="noopener noreferrer" hidden>
-            Lista de Lia ↗
-          </a>
-          <a id="lista-mateo" class="boton" target="_blank" rel="noopener noreferrer" hidden>
-            Lista de Mateo ↗
-          </a>
-        </div>
-      </section>
-    </div>
-
     <section class="bloque confirmar" aria-labelledby="confirmar-titulo">
-  <div class="ilustracion amigos">
-    <img
-      src="todos 5.jpg"
-      width="736"
-      height="1308"
-      alt="Los personajes de Baby Looney Tunes reunidos"
-      loading="lazy"
-    >
-  </div>
+      <div class="ilustracion amigos">
+        <img src="todos 5.jpg" width="736" height="1308" alt="Los personajes de Baby Looney Tunes reunidos" loading="lazy">
+      </div>
 
-  <div class="confirmar-texto">
-    <p class="etiqueta">Confirma tu asistencia</p>
-    <h2 id="confirmar-titulo">¿Nos acompañas?</h2>
-    <p>Nos encantaría celebrar contigo. Envíanos tu respuesta por WhatsApp.</p>
+      <div class="confirmar-texto">
+        <p class="etiqueta">Confirma tu asistencia</p>
+        <h2 id="confirmar-titulo">¿Nos acompañas?</h2>
+        <p>Nos encantaría celebrar contigo. Envíanos tu respuesta por WhatsApp.</p>
 
-<form id="confirmacion-whatsapp" data-telefono="18156931464">
+        <form id="confirmacion-whatsapp" data-telefono="18156931464">
           <label>
-        Nombre y apellido
-        <input name="nombre" autocomplete="name" maxlength="100" required>
-      </label>
+            Nombre y apellido
+            <input name="nombre" autocomplete="name" maxlength="100" required>
+          </label>
 
-      <label>
-        ¿Podrás asistir?
-        <select name="asistencia" required>
-          <option value="">Elige una opción</option>
-          <option value="si">Sí, ahí estaré</option>
-          <option value="no">Esta vez no podré ir</option>
-        </select>
-      </label>
+          <label>
+            ¿Podrás asistir?
+            <select name="asistencia" required>
+              <option value="">Elige una opción</option>
+              <option value="si">Sí, ahí estaré</option>
+              <option value="no">Esta vez no podré ir</option>
+            </select>
+          </label>
 
-      <label id="confirmacion-grupo" hidden>
-        ¿Cuántas personas van contigo, incluyéndote?
-        <input name="cantidad" type="number" min="1" step="1" value="1" disabled>
-      </label>
+          <label id="confirmacion-grupo" hidden>
+            ¿Cuántas personas asistirán en total, incluyéndote?
+            <input name="cantidad" type="number" min="1" step="1" value="1" disabled>
+          </label>
 
-      <button class="boton principal" type="submit">
-        Continuar en WhatsApp <span aria-hidden="true">↗</span>
-      </button>
+          <button class="boton principal" type="submit">
+            Continuar en WhatsApp <span aria-hidden="true">↗</span>
+          </button>
 
-      <p id="confirmacion-estado" role="status" hidden></p>
-    </form>
-  </div>
-</section>
+          <p id="confirmacion-estado" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -237,5 +190,7 @@
     <p>Con cariño, nuestras familias</p>
     <p class="etiqueta">FR Creative Studio</p>
   </footer>
+
+  <audio id="musica-invitacion" src="loney.wav" loop preload="auto"></audio>
 </body>
 </html>
