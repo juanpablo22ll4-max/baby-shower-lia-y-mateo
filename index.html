@@ -12,13 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="portada" id="inicio">
-    <span class="estrella estrella-1" aria-hidden="true">✦</span>
-    <span class="estrella estrella-2" aria-hidden="true">✧</span>
+    <span class="estrella estrella-izquierda" aria-hidden="true">✦</span>
+    <span class="estrella estrella-derecha" aria-hidden="true">✧</span>
 
     <div class="portada-contenido">
       <div class="portada-texto">
@@ -36,46 +35,58 @@
           Una tarde para celebrar juntos.
         </p>
 
-        <a class="boton principal" href="#invitacion">
-          Abrir invitación <span aria-hidden="true">↓</span>
+        <a class="boton principal" id="abrir-invitacion" href="#invitacion">
+          Abrir invitación <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="galeria-portada" id="escena">
         <div class="profundidad">
-          <figure class="marco marco-izq">
-            <img src="todos 1.jpg" width="736" height="1308" alt="El elenco de Baby Looney Tunes con su logotipo">
+          <figure class="marco marco-izq" aria-hidden="true">
+            <img src="todos 1.jpg" width="736" height="1308" alt="">
           </figure>
 
-          <figure class="marco marco-der">
+          <figure class="marco marco-der" aria-hidden="true">
             <img src="todos 2.jpg" alt="">
           </figure>
 
           <figure class="marco marco-principal">
-            <img src="todos 3.png" width="1050" height="1500" alt="Tarjeta del baby shower de Lia Isabel y Mateo Andres">
+            <img
+              src="todos 3.png"
+              width="1050"
+              height="1500"
+              fetchpriority="high"
+              alt="Tarjeta del baby shower de Lia Isabel y Mateo Andres"
+            >
           </figure>
         </div>
       </div>
     </div>
   </header>
 
-  <main id="invitacion">
+  <main id="invitacion" tabindex="-1" hidden>
     <section class="bloque bienvenida" aria-labelledby="saludo">
-      <div class="ilustracion parque">
-        <img src="todos 4.jpg" width="736" height="1308" alt="Los Baby Looney Tunes en un parque soleado" loading="lazy">
+      <div class="ilustracion parque" data-entrada="izquierda">
+        <img
+          src="todos 4.jpg"
+          width="736"
+          height="1308"
+          loading="lazy"
+          alt="Los Baby Looney Tunes en un parque soleado"
+        >
       </div>
 
-      <div>
+      <div data-entrada="derecha">
         <p class="etiqueta">Con mucho cariño</p>
         <h2 id="saludo">¡Qué alegría celebrar contigo!</h2>
         <p>Esperamos con mucha ilusión la llegada de Lia Isabel y Mateo Andres. Nos encantaría compartir esta tarde contigo y darles juntos la bienvenida.</p>
       </div>
     </section>
 
-    <section class="bloque datos" aria-labelledby="detalles">
+    <section class="bloque datos" aria-labelledby="detalles" data-entrada="izquierda">
       <div class="fecha-destacada" aria-hidden="true">
         <span id="dia">09</span>
-        <span id="mes" class="etiqueta">Enero · 2027</span>
+        <span class="etiqueta">Enero · 2027</span>
       </div>
 
       <div class="datos-texto">
@@ -100,14 +111,14 @@
             Cómo llegar con Google Maps <span aria-hidden="true">↗</span>
           </a>
 
-          <button id="calendario" class="boton" type="button" hidden>
+          <button class="boton" id="calendario" type="button" hidden>
             Guardar fecha
           </button>
         </div>
       </div>
     </section>
 
-    <section class="bloque espera" id="cuenta" aria-labelledby="cuenta-titulo" hidden>
+    <section class="bloque espera" id="cuenta" aria-labelledby="cuenta-titulo" data-entrada="derecha" hidden>
       <p class="etiqueta">Cuenta regresiva</p>
       <h2 id="cuenta-titulo">Ya falta poquito</h2>
 
@@ -119,14 +130,14 @@
       </dl>
     </section>
 
-    <section class="bloque regalos regalos-amazon" aria-labelledby="amazon-regalos-titulo">
+    <section class="bloque regalos regalos-amazon" aria-labelledby="amazon-regalos-titulo" data-entrada="izquierda">
       <p class="etiqueta">Si te gustaría traer un detalle</p>
       <h2 id="amazon-regalos-titulo">Listas de regalos</h2>
       <p>Preparamos una lista de Amazon para cada bebé. Gracias por celebrar con nosotros.</p>
 
       <div class="acciones">
         <a
-          class="boton"
+          class="boton boton-lia"
           href="https://www.amazon.com/baby-reg/juanpablo-flores-february-2027-bolingbrook/G40A63B7KGLL"
           target="_blank"
           rel="noopener noreferrer"
@@ -135,7 +146,7 @@
         </a>
 
         <a
-          class="boton"
+          class="boton boton-mateo"
           href="https://www.amazon.com/baby-reg/mayali-rodrguez-abril-2027-bolingbrook/ERHYWMYWXBOI"
           target="_blank"
           rel="noopener noreferrer"
@@ -146,11 +157,17 @@
     </section>
 
     <section class="bloque confirmar" aria-labelledby="confirmar-titulo">
-      <div class="ilustracion amigos">
-        <img src="todos 5.jpg" width="736" height="1308" alt="Los personajes de Baby Looney Tunes reunidos" loading="lazy">
+      <div class="ilustracion amigos" data-entrada="izquierda">
+        <img
+          src="todos 5.jpg"
+          width="736"
+          height="1308"
+          loading="lazy"
+          alt="Los personajes de Baby Looney Tunes reunidos"
+        >
       </div>
 
-      <div class="confirmar-texto">
+      <div data-entrada="derecha">
         <p class="etiqueta">Confirma tu asistencia</p>
         <h2 id="confirmar-titulo">¿Nos acompañas?</h2>
         <p>Nos encantaría celebrar contigo. Envíanos tu respuesta por WhatsApp.</p>
@@ -185,12 +202,13 @@
     </section>
   </main>
 
-  <footer>
-    <a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+  <footer id="pie-invitacion" hidden>
+    <a id="volver-inicio" href="#inicio">
+    </a>
     <p>Con cariño, nuestras familias</p>
     <p class="etiqueta">FR Creative Studio</p>
   </footer>
 
-  <audio id="musica-invitacion" src="loney.wav" loop preload="auto"></audio>
+  <audio id="musica-invitacion" src="./loney.wav" loop preload="auto"></audio>
 </body>
 </html>

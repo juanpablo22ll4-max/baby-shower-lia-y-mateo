@@ -5,12 +5,43 @@ const evento = {
 };
 
 const porId = (id) => document.getElementById(id);
+const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function prepararApertura() {
+  const portada = porId("inicio");
+  const invitacion = porId("invitacion");
+  const pie = porId("pie-invitacion");
+  const abrir = porId("abrir-invitacion");
+  const volver = porId("volver-inicio");
+
+  if (!portada || !invitacion || !pie || !abrir || !volver) return;
+
+  function cambiarVista(abierta) {
+    portada.hidden = abierta;
+    invitacion.hidden = !abierta;
+    pie.hidden = !abierta;
+
+    const destino = abierta ? invitacion : abrir;
+    destino.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  abrir.addEventListener("click", (clic) => {
+    clic.preventDefault();
+    cambiarVista(true);
+  });
+
+  volver.addEventListener("click", (clic) => {
+    clic.preventDefault();
+    cambiarVista(false);
+  });
+}
 
 function prepararMusica() {
   const musica = porId("musica-invitacion");
   if (!musica) return;
 
-  musica.volume = 0.01;
+  musica.volume = 0.2;
 
   function iniciarMusica() {
     musica.play()
@@ -18,8 +49,9 @@ function prepararMusica() {
         document.removeEventListener("click", iniciarMusica, true);
       })
       .catch((error) => {
-        if (error.name === "NotAllowedError") return;
-        console.warn("No se pudo reproducir loney.wav:", error);
+        if (error.name !== "NotAllowedError") {
+          console.warn("No se pudo reproducir el audio de la invitación:", error);
+        }
       });
   }
 
@@ -28,43 +60,16 @@ function prepararMusica() {
 }
 
 function prepararPortada() {
-  const portada = porId("inicio");
   const escena = porId("escena");
-  const boton = porId("movimiento");
-
-  if (!portada || !escena) return;
-
-  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let pausado = false;
+  if (!escena) return;
 
   function centrar() {
     escena.style.setProperty("--x", "0");
     escena.style.setProperty("--y", "0");
   }
 
-  function ajustarMovimiento() {
-    portada.classList.toggle("pausada", pausado || reducir.matches);
-
-    if (boton) {
-      boton.hidden = reducir.matches;
-      boton.textContent = pausado
-        ? "Reanudar movimiento"
-        : "Pausar movimiento";
-    }
-
-    if (pausado || reducir.matches) centrar();
-  }
-
-  ajustarMovimiento();
-  reducir.addEventListener("change", ajustarMovimiento);
-
-  boton?.addEventListener("click", () => {
-    pausado = !pausado;
-    ajustarMovimiento();
-  });
-
   escena.addEventListener("pointermove", (puntero) => {
-    if (pausado || reducir.matches || puntero.pointerType === "touch") return;
+    if (reducirMovimiento.matches || puntero.pointerType === "touch") return;
 
     const rect = escena.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -79,6 +84,41 @@ function prepararPortada() {
 
   escena.addEventListener("pointerleave", centrar);
   escena.addEventListener("pointercancel", centrar);
+  reducirMovimiento.addEventListener("change", centrar);
+}
+
+function prepararEntradas() {
+  const invitacion = porId("invitacion");
+  if (!invitacion || !("IntersectionObserver" in window)) return;
+
+  const elementos = invitacion.querySelectorAll("[data-entrada]");
+
+  const observador = new IntersectionObserver((entradas) => {
+    for (const entrada of entradas) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+      } else if (
+        entrada.boundingClientRect.bottom <= 0 ||
+        entrada.boundingClientRect.top >= window.innerHeight
+      ) {
+        entrada.target.classList.remove("visible");
+      }
+    }
+  }, {
+    threshold: 0.08
+  });
+
+  function configurarEntradas() {
+    invitacion.classList.toggle("con-entradas", !reducirMovimiento.matches);
+    observador.disconnect();
+
+    if (!reducirMovimiento.matches) {
+      elementos.forEach((elemento) => observador.observe(elemento));
+    }
+  }
+
+  configurarEntradas();
+  reducirMovimiento.addEventListener("change", configurarEntradas);
 }
 
 function prepararFecha() {
@@ -121,7 +161,6 @@ function prepararFecha() {
 
     calendario.addEventListener("click", () => {
       const fechaICS = (fecha) => fecha.toISOString().replace(/[-:]|\.\d{3}/g, "");
-
       const textoICS = (texto) => texto
         .replace(/\\/g, "\\\\")
         .replace(/\r\n|\r|\n/g, "\\n")
@@ -219,7 +258,9 @@ function prepararWhatsApp() {
   });
 }
 
+prepararApertura();
 prepararMusica();
-prepararWhatsApp();
 prepararPortada();
+prepararEntradas();
 prepararFecha();
+prepararWhatsApp();
