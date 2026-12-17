@@ -147,3 +147,56 @@ if (/^[1-9]\d{7,14}$/.test(numero)) {
     window.location.assign("https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje));
   });
 }
+
+(() => {
+  const formulario = document.getElementById("confirmacion-whatsapp");
+  if (!formulario) return;
+
+  const nombre = formulario.elements.namedItem("nombre");
+  const asistencia = formulario.elements.namedItem("asistencia");
+  const cantidad = formulario.elements.namedItem("cantidad");
+  const grupo = document.getElementById("confirmacion-grupo");
+  const estado = document.getElementById("confirmacion-estado");
+
+  function actualizarCantidad() {
+    const asistira = asistencia.value === "si";
+
+    grupo.hidden = !asistira;
+    cantidad.disabled = !asistira;
+    cantidad.required = asistira;
+  }
+
+  nombre.addEventListener("input", () => nombre.setCustomValidity(""));
+  asistencia.addEventListener("change", actualizarCantidad);
+  actualizarCantidad();
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const invitado = nombre.value.trim();
+    if (!invitado) {
+      nombre.setCustomValidity("Escribe tu nombre y apellido.");
+      nombre.reportValidity();
+      return;
+    }
+
+    const telefono = formulario.dataset.telefono.replace(/\D/g, "");
+    if (!/^[1-9]\d{6,14}$/.test(telefono)) {
+      estado.textContent = "La confirmación por WhatsApp estará disponible pronto.";
+      estado.hidden = false;
+      return;
+    }
+
+    const respuesta = asistencia.value === "si"
+      ? `Sí podré asistir. Total de personas, incluyéndome: ${cantidad.value}.`
+      : "Esta vez no podré asistir.";
+
+    const mensaje = [
+      "¡Hola! Respondo a la invitación al baby shower de Lia Isabel y Mateo Andrés.",
+      `Nombre: ${invitado}`,
+      respuesta
+    ].join("\n");
+
+    window.location.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+  });
+})();
